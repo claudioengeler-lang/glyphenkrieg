@@ -32,7 +32,8 @@ Gebaut mit [Godot 4.6](https://godotengine.org/download).
 | Datei | Inhalt |
 | --- | --- |
 | `scripts/main.gd` | baut Karte, Basen, Einheiten, Kamera und Bedienung |
-| `scripts/unit.gd` | Panzer: Aussehen, Auswahl, Fahren |
+| `scripts/unit.gd` | Einheiten: Auswahl, Fahren |
+| `scripts/models.gd` | alle Modelle: Panzer, Buggy, Gebäude beider Fraktionen |
 | `scripts/rts_camera.gd` | Strategie-Kamera |
 | `scripts/glyph_atlas.gd` | zeichnet die Zeichen in eine Textur |
 | `shaders/ascii_post.gdshader` | wandelt das 3D-Bild in Zeichen um |

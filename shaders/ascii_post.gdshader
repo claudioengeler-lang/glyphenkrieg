@@ -8,7 +8,7 @@ uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform sampler2D glyph_atlas : source_color, filter_linear;
 
-uniform vec2 cell_size = vec2(4.5, 7.5);    // Pixel pro Zeichen (Full HD: ca. 425 x 144 Zeichen)
+uniform vec2 cell_size_1080 = vec2(4.5, 7.5); // Pixel pro Zeichen bei 1080p (ca. 425 x 144 Zeichen)
 uniform int ramp_count = 10;                // Anzahl Helligkeits-Zeichen im Atlas
 uniform int glyph_count = 14;               // Rampe + 4 Kanten-Zeichen ( | / - \ )
 uniform float brightness = 1.35;             // Wie schnell helle Zeichen erreicht werden
@@ -35,6 +35,9 @@ float linear_depth(vec2 uv, mat4 inv_proj) {
 
 void fragment() {
 	vec2 vp = VIEWPORT_SIZE;
+	// Zellgroesse gilt fuer 1080p und waechst mit der Aufloesung mit,
+	// damit 4K gleich viele, aber schaerfere Zeichen zeigt.
+	vec2 cell_size = cell_size_1080 * max(vp.y / 1080.0, 1.0);
 	vec2 px = SCREEN_UV * vp;
 	vec2 cell = floor(px / cell_size);
 	vec2 local = fract(px / cell_size);

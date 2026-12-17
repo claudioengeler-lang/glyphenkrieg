@@ -217,58 +217,41 @@ func _add_box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material) -> voi
 	parent.add_child(mi)
 
 func _build_bases() -> void:
-	# Eisenbund: Kommandozentrale, Reaktor, Bollwerk-Tuerme
-	var iron := Node3D.new()
-	iron.position = Vector3(BASE_A.x, 2.0, BASE_A.y)
-	add_child(iron)
-	var amber := _faction_mat(Unit.FACTION_COLORS[Unit.Faction.EISENBUND], 0.35)
-	var steel := StandardMaterial3D.new()
-	steel.albedo_color = Color(0.45, 0.45, 0.5)
-	_add_box(iron, Vector3(12, 4, 10), Vector3(0, 2, 0), steel)
-	_add_box(iron, Vector3(8, 3, 6), Vector3(0, 5.5, 0), amber)
-	_add_box(iron, Vector3(2, 6, 2), Vector3(4, 8, 2), steel)
-	var reactor := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 2.5
-	cyl.bottom_radius = 3.5
-	cyl.height = 7
-	reactor.mesh = cyl
-	reactor.material_override = amber
-	reactor.position = Vector3(-12, 3.5, 4)
-	iron.add_child(reactor)
-	for t in [Vector3(12, 0, -10), Vector3(-6, 0, -14), Vector3(16, 0, 6)]:
-		_add_box(iron, Vector3(2.5, 5, 2.5), t + Vector3(0, 2.5, 0), steel)
-		_add_box(iron, Vector3(3.5, 1.2, 3.5), t + Vector3(0, 5.6, 0), amber)
+	var amber: Color = Unit.FACTION_COLORS[Unit.Faction.EISENBUND]
+	var green: Color = Unit.FACTION_COLORS[Unit.Faction.SPLITTER]
+	# Eisenbund: Gebaeude um die Kommandozentrale, Waende und Tuerme am Rand
+	var iron := _base_node(BASE_A, -20.0)
+	Models.iron_command_center(_part(iron, Vector3(0, 0, 0), 0), amber)
+	Models.iron_reactor(_part(iron, Vector3(-13, 0, 6), 0), amber)
+	Models.iron_refinery(_part(iron, Vector3(12, 0, 5), -90), amber)
+	Models.iron_factory(_part(iron, Vector3(-2, 0, 15), 180), amber)
+	for t in [Vector3(14, 0, -12), Vector3(-14, 0, -12), Vector3(20, 0, 14)]:
+		Models.iron_tower(_part(iron, t, 0), amber)
+	Models.iron_wall(_part(iron, Vector3(0, 0, -13), 0), 24.0)
+	Models.iron_wall(_part(iron, Vector3(20, 0, 1), 90), 22.0)
 
-	# Splitter: Nest und Wucherungen
-	var nest := Node3D.new()
-	nest.position = Vector3(BASE_B.x, 2.0, BASE_B.y)
-	add_child(nest)
-	var green := _faction_mat(Unit.FACTION_COLORS[Unit.Faction.SPLITTER], 0.5)
-	var dark := StandardMaterial3D.new()
-	dark.albedo_color = Color(0.2, 0.25, 0.18)
-	var dome := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 7
-	sm.height = 8
-	dome.mesh = sm
-	dome.material_override = dark
-	dome.position = Vector3(0, 1, 0)
-	nest.add_child(dome)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 5
-	for i in 9:
-		var spike := MeshInstance3D.new()
-		var cone := CylinderMesh.new()
-		cone.top_radius = 0.0
-		cone.bottom_radius = rng.randf_range(0.6, 1.2)
-		cone.height = rng.randf_range(4, 9)
-		spike.mesh = cone
-		spike.material_override = green
-		var a := i * TAU / 9.0
-		spike.position = Vector3(cos(a) * rng.randf_range(4, 12), cone.height * 0.4, sin(a) * rng.randf_range(4, 12))
-		spike.rotation = Vector3(rng.randf_range(-0.4, 0.4), 0, rng.randf_range(-0.4, 0.4))
-		nest.add_child(spike)
+	# Splitter: Nest, Schrottplatz, Wucherungen, Stacheltuerme
+	var nest := _base_node(BASE_B, 150.0)
+	Models.splitter_nest(_part(nest, Vector3(0, 0, 0), 0), green)
+	Models.splitter_scrapyard(_part(nest, Vector3(13, 0, 6), 30), green)
+	for i in 4:
+		Models.splitter_growth(_part(nest, Vector3(cos(i * 1.7) * 13, 0, sin(i * 1.7) * 13), 0), green, i + 3)
+	for t in [Vector3(-14, 0, -10), Vector3(8, 0, -15), Vector3(-16, 0, 8)]:
+		Models.splitter_spike_tower(_part(nest, t, 0), green)
+
+func _base_node(center: Vector2, yaw_deg: float) -> Node3D:
+	var n := Node3D.new()
+	n.position = Vector3(center.x, height_at(center.x, center.y), center.y)
+	n.rotation.y = deg_to_rad(yaw_deg)
+	add_child(n)
+	return n
+
+func _part(base: Node3D, pos: Vector3, yaw_deg: float) -> Node3D:
+	var n := Node3D.new()
+	n.position = pos
+	n.rotation.y = deg_to_rad(yaw_deg)
+	base.add_child(n)
+	return n
 
 func _spawn_units() -> void:
 	var spots_a := [Vector2(-40, 38), Vector2(-36, 44), Vector2(-44, 32), Vector2(-32, 36), Vector2(-46, 42)]
@@ -447,6 +430,8 @@ func _command_move(p: Vector3) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	for r in find_children("Radar", "Node3D", true, false):
+		r.rotate_y(delta * r.get_meta("spin", 0.5))
 	for b in _floaters:
 		b.position.y = b.get_meta("base_y") + sin(_time * 0.8 + b.get_meta("phase")) * 0.6
 		b.rotate_y(delta * 0.3)
@@ -467,6 +452,21 @@ func _parse_args() -> void:
 		elif a == "--select":
 			for i in 3:
 				units[i].selected = true
+		elif a == "--base":
+			rig.position = Vector3(BASE_A.x + 6, 0, BASE_A.y - 8)
+			rig.rotation.y = deg_to_rad(-30)
+			rig.zoom = 48.0
+			rig._target_zoom = 48.0
+		elif a == "--nest":
+			rig.position = Vector3(BASE_B.x - 4, 0, BASE_B.y + 6)
+			rig.rotation.y = deg_to_rad(160)
+			rig.zoom = 46.0
+			rig._target_zoom = 46.0
+		elif a == "--tanks":
+			rig.position = Vector3(-39, 0, 38)
+			rig.rotation.y = deg_to_rad(-40)
+			rig.zoom = 18.0
+			rig._target_zoom = 18.0
 		elif a == "--close":
 			rig.position = Vector3(-38, 0, 30)
 			rig.zoom = 26.0
