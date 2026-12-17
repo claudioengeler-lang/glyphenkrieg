@@ -8,7 +8,7 @@ uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform sampler2D glyph_atlas : source_color, filter_linear;
 
-uniform vec2 cell_size = vec2(9.0, 15.0);   // Pixel pro Zeichen
+uniform vec2 cell_size = vec2(4.5, 7.5);    // Pixel pro Zeichen (Full HD: ca. 425 x 144 Zeichen)
 uniform int ramp_count = 10;                // Anzahl Helligkeits-Zeichen im Atlas
 uniform int glyph_count = 14;               // Rampe + 4 Kanten-Zeichen ( | / - \ )
 uniform float brightness = 1.35;             // Wie schnell helle Zeichen erreicht werden
