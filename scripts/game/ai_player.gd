@@ -13,6 +13,7 @@ var game: Game
 var me: PlayerState
 var cfg := {}
 var passive := false               # von Missionen: baut und verteidigt, greift aber nicht an
+var hold_at := Vector3.INF         # Sammelpunkt der Truppen, sonst vor der eigenen Basis
 var frozen := false                # von Missionen: tut gar nichts
 var attackers: Array[Unit] = []
 var waves := 0
@@ -215,6 +216,7 @@ func _value(k: String, mix: Dictionary) -> float:
 
 func _train() -> void:
 	if me.credits < 250 or me.count_role("refinery") == 0: return
+	if passive and army().size() > 22: return
 	var saving := me.count_role("factory") == 0
 	var mix := _enemy_mix()
 	for tab in ["veh", "inf"]:
@@ -254,7 +256,7 @@ func _engineers() -> void:
 func army() -> Array[Unit]:
 	var out: Array[Unit] = []
 	for u in me.units:
-		if u.is_combat() and u.temp <= 0.0 and u.inside == null: out.append(u)
+		if u.is_combat() and not u.scripted and u.temp <= 0.0 and u.inside == null: out.append(u)
 	return out
 
 func _fight() -> void:
@@ -270,7 +272,7 @@ func _fight() -> void:
 		for u in home:
 			if u.order.t == "idle" or u.order.t == "move": u.command({"t": "amove", "p": me.last_attack.pos})
 	else:
-		var rally := me.base_pos() + enemy_dir() * 40.0
+		var rally := hold_at if hold_at != Vector3.INF else me.base_pos() + enemy_dir() * 40.0
 		for u in home:
 			if u.order.t == "idle" and u.position.distance_to(rally) > 24.0 and not u.busy_moving():
 				u.command({"t": "move", "p": rally + Vector3(randf_range(-12, 12), 0, randf_range(-12, 12))})

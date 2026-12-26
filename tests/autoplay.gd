@@ -22,11 +22,14 @@ func _ready() -> void:
 	game = Game.new()
 	game.config = c
 	add_child(game)
-	if args.has("shot"):
+	if args.has("shot") or args.has("bot"):
 		# Der Mensch wird fuer das Bild von der KI gespielt
 		var p := game.players[0]
 		p.ai = AiPlayer.new()
 		p.ai.setup(game, p)
+		if args.get("mission", "") == "m02":
+			p.ai.hold_at = Vector3(0, 0, 45)
+			p.ai.passive = true
 
 func _process(_d: float) -> void:
 	if args.has("shot"):
@@ -43,11 +46,13 @@ func _process(_d: float) -> void:
 		get_tree().quit()
 
 func _done() -> bool:
+	if game.over or game.mission: return game.over
 	for p in game.players:
 		if p.defeated: return true
 	return false
 
 func _winner() -> String:
+	if game.mission: return "offen" if not game.over else ("verloren" if game.human.defeated or not game.mission.goals.all(func(g): return g.done or g.get("optional", false)) else "gewonnen")
 	if not _done(): return "keiner"
 	for p in game.players:
 		if not p.defeated: return p.name
@@ -60,4 +65,5 @@ func _report() -> void:
 		for u in p.units: kinds[u.key] = kinds.get(u.key, 0) + 1
 		s += " | %s: G%d foerd%d Geb%d E%d/%d Abschuss%d Wellen%d %s" % [p.name.left(9), int(p.credits), int(p.stats.mined), p.buildings.size(), p.power_use, p.power_make,
 			p.stats.killed + p.stats.razed, p.ai.waves if p.ai else 0, str(kinds)]
+	if game.mission: s += " Ziele " + str(game.mission.goals.map(func(g): return g.done))
 	print(s)

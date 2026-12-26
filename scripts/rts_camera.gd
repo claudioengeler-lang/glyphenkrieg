@@ -13,6 +13,9 @@ extends Node3D
 ## Liefert die Gelaendehoehe, damit die Kamera ueber Huegel mitgeht.
 var ground_fn := Callable()
 
+## Breite der Seitenleiste in Pixeln: die Bildmitte rueckt um die Haelfte nach rechts.
+var side_panel := 0.0
+
 var zoom := 55.0
 var _target_zoom := 55.0
 var _pitch := deg_to_rad(-52.0)
@@ -73,3 +76,5 @@ func _update_camera() -> void:
 		return
 	camera.position = Vector3(0, -sin(_pitch), cos(_pitch)) * zoom
 	camera.rotation = Vector3(_pitch, 0, 0)
+	if side_panel > 0.0 and is_inside_tree():
+		camera.h_offset = side_panel * tan(deg_to_rad(camera.fov * 0.5)) * zoom / get_viewport().get_visible_rect().size.y

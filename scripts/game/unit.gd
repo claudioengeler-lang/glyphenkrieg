@@ -20,6 +20,7 @@ var cargo := 0.0
 var growth := 0.0
 var temp := 0.0                    # Abbild: verbleibende Sekunden
 var ability_cd := 0.0
+var scripted := false             # gehoert zu einem Missions-Ueberfall, die KI laesst sie in Ruhe
 var slow := 0.0                    # Restzeit der Taktgeber-Bremse
 var kills := 0
 var group := -1

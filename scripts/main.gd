@@ -13,8 +13,12 @@ var _shot := {}
 func _ready() -> void:
 	randomize()
 	var args := _args()
+	if args.has("menue"):
+		show_menu(args.menue)
+		load("res://tests/shots.gd").call("menu", self, args)
+		return
 	if args.has("test") or args.has("shot"):
-		var t: Node = load("res://tests/autoplay.gd").new()
+		var t: Node = load("res://tests/%s.gd" % (args.test if args.get("test", "") in ["bedienung", "missionen"] else "autoplay")).new()
 		t.args = args
 		add_child(t)
 		return

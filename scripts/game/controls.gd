@@ -25,6 +25,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
 	focus_mode = FOCUS_NONE
+	process_mode = PROCESS_MODE_ALWAYS          # Esc muss die Pause auch wieder beenden
 	texture_filter = TEXTURE_FILTER_LINEAR
 	var f := SystemFont.new()
 	f.font_names = PackedStringArray(["DejaVu Sans Mono", "Consolas", "Courier New", "monospace"])
@@ -42,7 +43,8 @@ func me() -> PlayerState:
 
 func forget(e: Entity) -> void:
 	selection.erase(e)
-	for g in groups: groups[g].erase(e)
+	if e is Unit:
+		for g in groups: groups[g].erase(e)
 
 func select(list: Array, add := false) -> void:
 	if not add:
@@ -481,7 +483,7 @@ func _draw_cell(c: Vector2i, ok: bool) -> void:
 	var pts := PackedVector2Array()
 	for o in [Vector2(0.1, 0.1), Vector2(2.9, 0.1), Vector2(2.9, 2.9), Vector2(0.1, 2.9)]:
 		pts.append(_screen(Vector3(x + o.x, game.world.hover_height(x + o.x, z + o.y) + 0.2, z + o.y)))
-	draw_colored_polygon(pts, Color(0.3, 1, 0.4, 0.32) if ok else Color(1, 0.2, 0.15, 0.42))
+	draw_primitive(pts, [Color(0.3, 1, 0.4, 0.32) if ok else Color(1, 0.2, 0.15, 0.42)], [])
 
 func _draw_place() -> void:
 	var g = ground_at(_mouse)

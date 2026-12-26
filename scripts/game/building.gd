@@ -44,7 +44,7 @@ func _make_patch() -> void:
 		patch = game.world.make_patch(position, def.growth, _patch_material())
 
 func _patch_material() -> StandardMaterial3D:
-	var m := Models.mat(player().color.lerp(Color(0.12, 0.16, 0.08), 0.72), 0.12, 1.0)
+	var m := Models.mat(player().color.lerp(Color(0.3, 0.3, 0.16), 0.68), 0.1, 1.0)
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return m
 

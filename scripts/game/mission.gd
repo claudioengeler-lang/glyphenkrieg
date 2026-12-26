@@ -73,8 +73,16 @@ func say(id: String, who: String, text: String) -> void:
 	game.hud.radio(who, text)
 
 func raid(keys: Array, from: Vector2, to: Vector3) -> void:
-	for k in keys:
+	# Leicht laesst jeden dritten Angreifer weg, Schwer verdoppelt jeden dritten
+	var level: int = game.config.players[1].get("level", 1)
+	var list := []
+	for i in keys.size():
+		if level == 0 and i % 3 == 2: continue
+		list.append(keys[i])
+		if level == 2 and i % 3 == 0: list.append(keys[i])
+	for k in list:
 		var u := game.spawn_unit(k, 1, Vector3(from.x + randf_range(-9, 9), 0, from.y + randf_range(-9, 9)))
+		u.scripted = true
 		u.command({"t": "amove", "p": to})
 
 # ------------------------------------------------------------ Mission 1
@@ -129,10 +137,10 @@ class M02 extends Mission:
 
 	func tick(d: float) -> void:
 		timer = maxf(timer - d, 0.0)
-		if game.time > 75.0 + _wave * 62.0 and timer > 20.0:
+		if game.time > 120.0 + _wave * 60.0 and timer > 20.0:
 			_wave += 1
 			var list := ["streuner", "streuner", "streuner", "buggy"]
-			for i in _wave / 2: list.append("buggy" if i % 2 else "schrottschuetze")
+			for i in _wave / 3: list.append("buggy" if i % 2 else "schrottschuetze")
 			if _wave > 4: list.append_array(["schleuder", "streuner", "streuner"])
 			if _wave > 7: list.append_array(["kriecher", "schleuder"])
 			if _wave > 10: list.append_array(["schwarmtraeger", "kriecher"])
@@ -150,7 +158,7 @@ class M02 extends Mission:
 			if b.def.has("w") and b.position.distance_to(Vector3(0, 0, 30)) < 45.0: own += 1
 		_lost_t = _lost_t + d if foe > 0 and own == 0 else maxf(_lost_t - d, 0.0)
 		if _lost_t > 10.0: say("lost", "Marschall Brandt", "Sie verlieren den Damm, Halvorsen! Zurückerobern, sofort!")
-		if _lost_t > 45.0: game.end(false)
+		if _lost_t > 60.0: game.end(false)
 		if timer <= 0.0 and not goals[0].done: goal(0)
 
 	func on_capture(b: Building) -> void:

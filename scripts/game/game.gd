@@ -147,6 +147,7 @@ func _camera_and_shader() -> void:
 	rig.bounds = World.HALF - 14.0
 	rig.ground_fn = world.height_at
 	if human:
+		rig.side_panel = Hud.WIDTH
 		var s := start_of(human.id)
 		rig.position = Vector3(s.x, 0, s.y + 6)
 	add_child(rig)
@@ -517,7 +518,7 @@ func sell(b: Building) -> void:
 func deploy(u: Unit) -> void:
 	var k: String = u.def.deploys
 	var c := world.cell_of(u.position.x, u.position.z) - (Defs.BUILDINGS[k].size as Vector2i) / 2
-	for r in 4:
+	for r in 9:
 		for o in [Vector2i.ZERO, Vector2i(r, 0), Vector2i(-r, 0), Vector2i(0, r), Vector2i(0, -r), Vector2i(r, r), Vector2i(-r, -r)]:
 			if can_place(k, c + o, u.player(), true):
 				var f := u.hp / u.max_hp

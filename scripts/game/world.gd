@@ -452,7 +452,7 @@ func _update_crystal_meshes() -> void:
 # ------------------------------------------------------------ Darstellung
 
 func _terrain_color(h: float, slope: float, x: float, z: float) -> Color:
-	var c := Color(0.2, 0.29, 0.19)
+	var c := Color(0.25, 0.36, 0.23)
 	if h < WATER + 1.6:
 		c = Color(0.5, 0.44, 0.3)
 	elif h > 7.0:
@@ -467,7 +467,7 @@ func _terrain_color(h: float, slope: float, x: float, z: float) -> Color:
 		c = c.lerp(Color(0.36, 0.32, 0.25), smoothstep(6.5, 4.0, road) * 0.8)
 	# Flecken aus Gras, Geroell und Moos, damit der Boden im Zeichenraster nicht eintoenig wirkt
 	var m := _tint.get_noise_2d(x, z) + 0.6 * _tint.get_noise_2d(z * 3.1, x * 3.1)
-	return c * clampf(0.78 + m * 0.85, 0.28, 1.4)
+	return c * clampf(0.9 + m * 0.75, 0.5, 1.4)
 
 func _make_terrain_mesh() -> void:
 	var verts := PackedVector3Array()
