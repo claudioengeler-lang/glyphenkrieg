@@ -1,0 +1,282 @@
+{
+"hinweis": "Einzige Quelle fuer alle Filmsequenzen: Der Abspieler liest diese Datei, die Stimmen werden daraus erzeugt. Aufbau siehe assets/cinema/LIESMICH.md.",
+"figuren": {
+ "mira":   {"name": "Mira Halvorsen", "farbe": "#ffb347", "beschreibung": "Kommandantin des Eisenbunds, Mitte 40. Kontrolliert, wach, wenig Worte. Verlor beim Rasterfall ihre Tochter Liv."},
+ "brandt": {"name": "Marschall Brandt", "farbe": "#ff8a3c", "beschreibung": "Oskar Brandt, Ende 60, Anführer des Eisenbunds. Väterlich und ruhig, gerade dann, wenn er droht."},
+ "arak":   {"name": "Dr. Selin Arak", "farbe": "#5fe6ff", "beschreibung": "Mitte 50, Erfinderin des Experiments, führt Nova. Freundlich, präzise, hält Mitleid für Ungenauigkeit."},
+ "kael":   {"name": "Kael „Null“ Varga", "farbe": "#6cff5a", "beschreibung": "Um 40, Anführer der Splitter. Seine linke Körperhälfte besteht aus Zeichen. Trockener Humor, wird schwächer."},
+ "juno":   {"name": "Juno", "farbe": "#b6ff6a", "beschreibung": "17, Splitter-Scoutin. Nach dem Rasterfall geboren, kennt die alte Welt nur aus Erzählungen. Frech, schnell, mutig."},
+ "axiom":  {"name": "AXIOM", "farbe": "#c9f7ff", "beschreibung": "KI von Nova. Ein Gesicht aus schwebenden Zeichen. Hat keine Stimme, spricht nur in Schrift."}
+},
+"sequenzen": [
+{"id": "akt1_intro", "titel": "Rasterfall", "akt": 1, "wann": "Beginn der Kampagne", "ort": "labor", "zeit": "2071, Forschungsanlage Tiefenruh", "musik": "rasterfall",
+ "besetzung": {"arak": {"pos": [0, -0.2], "blick": 200, "pose": "ruhig"}, "brandt": {"pos": [2.4, 2.6], "blick": 215, "pose": "ruecken"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rein", "dauer": 6, "regie": "Ein runder Laborsaal tief unter der Erde. In der Mitte schwebt ein weißer Ring um eine Kugel aus Licht. Arak steht davor, klein vor dem Gerät.", "zeilen": [
+    {"wer": "mira", "text": "Im Jahr 2071 wollten sie einen einzigen Stein neu schreiben. Einen Kiesel.", "off": true}]},
+  {"kamera": "halb:arak", "fahrt": "rein", "regie": "Arak liest die Werte ab. Das Licht der Kugel spiegelt sich in ihren Augen.", "zeilen": [
+    {"wer": "arak", "text": "Feld stabil. Der Kiesel hört uns zu.", "gefuehl": "froh"},
+    {"wer": "brandt", "text": "Dann sagen Sie ihm, was er sein soll, Doktor.", "off": true}]},
+  {"kamera": "nah:arak", "fahrt": "still", "regie": "Ihr Lächeln erstarrt. Die Anzeige läuft von selbst weiter.", "zeilen": [
+    {"wer": "arak", "text": "Moment. Das bin nicht ich. Da schreibt noch jemand.", "gefuehl": "angst"}]},
+  {"kamera": "detail:1", "fahrt": "rein", "dauer": 3.5, "fx": ["beben", "blitz"], "regie": "Die Kugel reißt auf. Statt Licht quellen Schriftzeichen heraus.", "zeilen": []},
+  {"ort": "bruecke:stadt", "kamera": "total:3", "fahrt": "hoch", "dauer": 7, "fx": ["zeichenregen"], "besetzung": {}, "regie": "Eine Stadt am Fluss, nachts. Türme lösen sich lautlos in schwebende Zeichen auf.", "zeilen": [
+    {"wer": "mira", "text": "Der Kiesel gehorchte. Dann der Berg darüber. Dann die Städte.", "off": true}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "ort": "bunker", "besetzung": {"mira": {"pos": [0, 1.9], "blick": 0, "pose": "stramm"}}, "regie": "Achtzehn Jahre später. Mira im Bunker, bernsteinfarbenes Licht. Sie sieht direkt in die Kamera.", "zeilen": [
+    {"wer": "mira", "text": "Meine Tochter war acht. Seitdem kämpfe ich für den Tag davor.", "gefuehl": "traurig"}]}
+ ]},
+{"id": "m01_start", "titel": "Erste Glyphen", "akt": 1, "wann": "Vor Mission 1", "ort": "bunker", "zeit": "2089, Bunker Eisenherz", "musik": "eisenbund",
+ "besetzung": {"mira": {"pos": [-1.0, 1.5], "pose": "stramm"}, "brandt": {"pos": [1.0, -0.6], "pose": "ruecken"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rein", "dauer": 4, "regie": "Ein Lageraum aus Beton. Auf dem Kartentisch leuchtet ein Tal. Marschall Brandt wartet, die Hände auf dem Rücken. Mira nimmt Haltung an.", "zeilen": [
+    {"wer": "mira", "text": "Kommandantin Halvorsen meldet sich, Herr Marschall."}]},
+  {"kamera": "schulter:brandt:mira", "fahrt": "still", "regie": "Brandt mustert sie. Fast ein Lächeln.", "zeilen": [
+    {"wer": "brandt", "text": "Stehen Sie bequem, Mira. Sehen Sie dieses Tal?", "gefuehl": "froh"},
+    {"wer": "brandt", "text": "Gestern war es noch Rauschen. Heute wächst dort Glyphit."}]},
+  {"kamera": "detail:1", "fahrt": "links", "regie": "Über der Karte drehen sich violette Kristalle.", "zeilen": [
+    {"wer": "brandt", "text": "Mit genug davon schreiben wir die Welt zurück. Stein für Stein. Name für Name.", "off": true}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "regie": "Bei „Name für Name“ hebt sie den Blick.", "zeilen": [
+    {"wer": "mira", "text": "Auch die Menschen?", "gefuehl": "traurig"}]},
+  {"kamera": "nah:brandt", "fahrt": "still", "regie": "Er zögert einen Atemzug zu lange.", "zeilen": [
+    {"wer": "brandt", "text": "Zuerst die Menschen."},
+    {"wer": "brandt", "text": "Bauen Sie eine Basis und bringen Sie mir die Sammler heil nach Hause.", "gefuehl": "streng"}]},
+  {"kamera": "halb:mira", "fahrt": "raus", "regie": "Mira salutiert knapp und dreht sich zur Karte.", "zeilen": [
+    {"wer": "mira", "text": "Sie bekommen Ihr Tal.", "gefuehl": "streng"}]}
+ ]},
+{"id": "m02_start", "titel": "Die Brücke von Lauterfurt", "akt": 1, "wann": "Vor Mission 2", "ort": "bruecke", "zeit": "Lauterfurt, kurz vor Morgengrauen", "musik": "eisenbund",
+ "besetzung": {"mira": {"pos": [0, 0], "pose": "ruhig"}, "brandt": {"pos": [1.9, 1.2], "pose": "ruecken", "holo": true}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rechts", "dauer": 5, "regie": "Nebel über dem Fluss. Amboss-Panzer stehen auf der Zufahrt der einzigen Brücke. Am anderen Ufer flackert es grün.", "zeilen": [
+    {"wer": "mira", "text": "Dreitausend Flüchtlinge auf unserer Seite. Und eine Brücke.", "off": true}]},
+  {"kamera": "schulter:brandt:mira", "fahrt": "still", "regie": "Brandt erscheint als flackerndes Hologramm neben ihr.", "zeilen": [
+    {"wer": "brandt", "text": "Der Entsatz braucht fünfzehn Minuten, Kommandantin."},
+    {"wer": "mira", "text": "Die Splitter brauchen fünf.", "gefuehl": "streng", "off": true}]},
+  {"kamera": "nah:brandt", "fahrt": "rein", "regie": "Seine Stimme bleibt freundlich.", "zeilen": [
+    {"wer": "brandt", "text": "Wenn Sie die Brücke nicht halten können, sprengen Sie sie. Mit allem, was darauf steht.", "gefuehl": "streng"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "regie": "Mira sieht zu den Lichtern der Flüchtlinge zurück.", "zeilen": [
+    {"wer": "mira", "text": "Dann halte ich sie."}]},
+  {"kamera": "total:2", "fahrt": "rein", "dauer": 4, "fx": ["beben"], "regie": "Das Hologramm erlischt. Am anderen Ufer heulen Motoren auf, Dutzende grüne Lichter setzen sich in Bewegung.", "zeilen": [
+    {"wer": "mira", "text": "Alle Türme auf die Zufahrt. Niemand schießt, bevor ich es sage!", "gefuehl": "wut", "off": true}]}
+ ]},
+{"id": "m03_start", "titel": "Rauschen", "akt": 1, "wann": "Vor Mission 3", "ort": "zelle", "zeit": "Verhörraum, Bunker Eisenherz", "musik": "splitter",
+ "besetzung": {"juno": {"pos": [0, -0.9], "pose": "sitzen"}, "mira": {"pos": [0.35, 1.3], "pose": "ruecken"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rein", "dauer": 4, "regie": "Eine Lampe, ein Tisch. Juno sitzt gefesselt da und grinst, als wäre es ihr Zimmer.", "zeilen": [
+    {"wer": "juno", "text": "Schöner Bunker. Riecht nach Angst und Kohlsuppe.", "gefuehl": "froh"}]},
+  {"kamera": "schulter:mira:juno", "fahrt": "still", "regie": "Mira bleibt stehen.", "zeilen": [
+    {"wer": "mira", "text": "Wo ist das Nest?", "gefuehl": "streng"}]},
+  {"kamera": "nah:juno", "fahrt": "rein", "regie": "Das Grinsen fällt von ihr ab.", "zeilen": [
+    {"wer": "juno", "text": "Da, wo ihr es hört. Dieses Rauschen in euren Funkgeräten? Das sind unsere Kinder. Die singen.", "gefuehl": "traurig"}]},
+  {"kamera": "nah:mira", "fahrt": "still", "regie": "Mira sagt nichts. Ihr Funkgerät knistert, im Rauschen liegt eine Melodie.", "dauer": 4, "zeilen": [
+    {"wer": "mira", "text": "In einer Welt aus Trümmern singt niemand."}]},
+  {"kamera": "nah:juno", "fahrt": "still", "regie": "", "zeilen": [
+    {"wer": "juno", "text": "Hast du mal zugehört, bevor du geschossen hast?", "gefuehl": "wut"}]},
+  {"kamera": "halb:mira", "fahrt": "raus", "regie": "Mira geht zur Tür. Die Hand bleibt kurz am Funkgerät liegen, dann schaltet sie es aus.", "zeilen": [
+    {"wer": "mira", "text": "Das Signal kommt aus dem Norden. Wir rücken aus.", "gefuehl": "streng"}]}
+ ]},
+{"id": "m04_start", "titel": "Der Befehl", "akt": 1, "wann": "Vor Mission 4", "ort": "bunker", "zeit": "Bunker Eisenherz, nachts", "musik": "eisenbund",
+ "besetzung": {"mira": {"pos": [-0.9, 0.9], "pose": "ruhig"}, "brandt": {"pos": [0.9, -0.5], "pose": "ruecken"}},
+ "einstellungen": [
+  {"kamera": "total:2", "fahrt": "links", "dauer": 4, "regie": "Der Lageraum ist leer bis auf die beiden. Auf der Karte leuchtet ein Labor in Cyan.", "zeilen": [
+    {"wer": "brandt", "text": "Labor Sieben. Doktor Arak hat dort gearbeitet, bevor sie die Welt zerbrach."}]},
+  {"kamera": "schulter:brandt:mira", "fahrt": "still", "regie": "", "zeilen": [
+    {"wer": "brandt", "text": "Nehmen Sie das Gebäude ein. Verbrennen Sie die Archive.", "gefuehl": "streng"}]},
+  {"kamera": "nah:mira", "fahrt": "still", "regie": "Ein Befehl, der nicht passt.", "zeilen": [
+    {"wer": "mira", "text": "Verbrennen? Wenn dort steht, wie man es rückgängig macht ..."}]},
+  {"kamera": "nah:brandt", "fahrt": "rein", "regie": "Er tritt näher. Väterlich, und genau deshalb bedrohlich.", "zeilen": [
+    {"wer": "brandt", "text": "Dort stehen Lügen, Mira. Lügen sind ansteckend."},
+    {"wer": "brandt", "text": "Lesen Sie nichts. Das ist der Befehl.", "gefuehl": "streng"}]},
+  {"kamera": "halb:mira", "fahrt": "rein", "regie": "Als er sich abwendet, sieht sie auf das Labor hinunter.", "dauer": 4, "zeilen": [
+    {"wer": "mira", "text": "Verstanden, Herr Marschall."}]}
+ ]},
+{"id": "akt1_ende", "titel": "Die Akten", "akt": 1, "wann": "Nach Mission 4, Ende von Akt 1", "ort": "labor:zerstoert", "zeit": "Labor Sieben", "musik": "rasterfall",
+ "besetzung": {"mira": {"pos": [0, 1.4], "pose": "ruhig"}, "arak": {"pos": [-0.9, -0.9], "pose": "ruhig", "holo": true}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rein", "dauer": 4, "regie": "Rauch zieht durch das zerstörte Labor. Mira steht vor einem Aufzeichnungsgerät, das noch läuft.", "zeilen": [
+    {"wer": "arak", "text": "Protokoll neunhundertvier. Oskar drängt auf den vollen Versuch.", "off": true}]},
+  {"kamera": "halb:arak", "fahrt": "rein", "regie": "Araks Aufzeichnung steht als Hologramm im Raum, achtzehn Jahre jünger, erschöpft.", "zeilen": [
+    {"wer": "arak", "text": "Er hat unterschrieben. Ich habe unterschrieben. Wenn es schiefgeht, waren wir es beide.", "gefuehl": "traurig"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "regie": "Das bernsteinfarbene Abzeichen an ihrem Kragen spiegelt das Cyan des Hologramms.", "zeilen": [
+    {"wer": "mira", "text": "Beide.", "gefuehl": "traurig"}]},
+  {"kamera": "schulter:brandt:mira", "fahrt": "still", "besetzung": {"mira": {"pos": [0, 0.4], "pose": "ruhig"}, "brandt": {"pos": [0.3, 3.0], "pose": "ruecken"}}, "regie": "Schritte. Brandt steht in der Tür, hinter ihm Licht.", "zeilen": [
+    {"wer": "brandt", "text": "Ich hatte Ihnen gesagt, Sie sollen nicht lesen."}]},
+  {"kamera": "nah:mira", "fahrt": "hand", "regie": "", "zeilen": [
+    {"wer": "mira", "text": "Sie haben sie getötet. Liv. Alle. Und mich haben Sie dafür marschieren lassen!", "gefuehl": "wut"}]},
+  {"kamera": "nah:brandt", "fahrt": "rein", "regie": "Keine Wut. Nur Müdigkeit.", "zeilen": [
+    {"wer": "brandt", "text": "Ich mache es wieder gut. Um jeden Preis. Heute sind Sie der Preis.", "gefuehl": "traurig"},
+    {"wer": "brandt", "text": "Führt sie ab.", "gefuehl": "streng"}]}
+ ]},
+{"id": "m05_start", "titel": "Flucht ins Raster", "akt": 2, "wann": "Vor Mission 5, Beginn von Akt 2", "ort": "zelle", "zeit": "Zellentrakt, Bunker Eisenherz", "musik": "splitter",
+ "besetzung": {"mira": {"pos": [0.75, -0.7], "pose": "sitzen"}, "juno": {"pos": [-0.9, 0.7], "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rein", "dauer": 4, "regie": "Dieselbe Zelle. Diesmal sitzt Mira unter der Lampe. Juno lehnt im Schatten.", "zeilen": [
+    {"wer": "juno", "text": "Ach. Die Frau, die nicht zuhört.", "gefuehl": "froh"}]},
+  {"kamera": "nah:mira", "fahrt": "still", "regie": "", "zeilen": [
+    {"wer": "mira", "text": "Euer Nest. Die Kinder. Waren sie noch da, als ich kam?", "gefuehl": "traurig"}]},
+  {"kamera": "nah:juno", "fahrt": "rein", "regie": "Juno lässt sie einen Moment zappeln.", "zeilen": [
+    {"wer": "juno", "text": "Kael hat sie rausgebracht. Eine Stunde vorher. Du hast leere Betten zerschossen."}]},
+  {"kamera": "detail:1", "fahrt": "rein", "dauer": 3.5, "fx": ["beben", "riss"], "regie": "Die Betonwand beginnt zu flimmern. Putz rieselt als Buchstaben zu Boden.", "zeilen": [
+    {"wer": "kael", "text": "Juno. Tritt von der Wand weg.", "off": true}]},
+  {"kamera": "schulter:juno:mira", "fahrt": "hand", "regie": "Juno streckt Mira die Hand hin.", "zeilen": [
+    {"wer": "juno", "text": "Letzte Chance, Kommandantin. Hörst du es jetzt?"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "regie": "Aus dem Riss dringt Gesang. Mira steht auf.", "zeilen": [
+    {"wer": "mira", "text": "Ich höre es."}]}
+ ]},
+{"id": "m06_start", "titel": "Wildwuchs", "akt": 2, "wann": "Vor Mission 6", "ort": "wildnis:feuer", "zeit": "Im Raster, drei Tage später", "musik": "splitter",
+ "besetzung": {"mira": {"pos": [-1.0, 0.8], "ohne_rang": true, "pose": "ruhig"}, "kael": {"pos": [0.9, -0.5], "blick": -45, "pose": "ruhig"}, "juno": {"pos": [2.1, 1.0], "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rechts", "dauer": 5, "regie": "Ein Wald, der keiner ist: Ranken, schwebende Blöcke, leuchtende Sporen. Drei Gestalten an einem grünen Feuer.", "zeilen": [
+    {"wer": "kael", "text": "Kein Bunker, kein Dach, kein Marschall. Willkommen zu Hause."}]},
+  {"kamera": "schulter:kael:mira", "fahrt": "rein", "regie": "Kael dreht den Kopf. Die linke Gesichtshälfte besteht aus wandernden Zeichen.", "zeilen": [
+    {"wer": "mira", "text": "Tut es weh?", "off": true},
+    {"wer": "kael", "text": "Nur, wenn jemand meinen alten Namen sagt. Den gibt es nicht mehr. Deshalb Null.", "gefuehl": "froh"}]},
+  {"kamera": "halb:juno", "fahrt": "still", "regie": "Juno wirft etwas ins Feuer. Funken steigen als Satzzeichen auf.", "zeilen": [
+    {"wer": "juno", "text": "Eisenbund im Süden, Nova im Osten. Und wir haben ein paar Buggys und schlechte Laune."}]},
+  {"kamera": "nah:mira", "fahrt": "still", "regie": "Zum ersten Mal die Andeutung eines Lächelns.", "zeilen": [
+    {"wer": "mira", "text": "Ich habe mit weniger angefangen.", "gefuehl": "froh"}]},
+  {"kamera": "nah:kael", "fahrt": "rein", "regie": "Er wird ernst.", "zeilen": [
+    {"wer": "kael", "text": "Dann vergiss, was du über Mauern weißt. Hier überlebt, wer sich bewegt."}]}
+ ]},
+{"id": "m07_start", "titel": "Der Untergrund", "akt": 2, "wann": "Vor Mission 7", "ort": "nest", "zeit": "Das neue Nest", "musik": "splitter",
+ "besetzung": {"mira": {"pos": [0.0, -0.8], "ohne_rang": true, "pose": "ruhig"}, "kael": {"pos": [-1.3, 0.8], "pose": "ruhig"}, "juno": {"pos": [1.3, 0.8], "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rein", "dauer": 4, "regie": "Das Innere des Nests: Rippen aus Knochen und Schrott, grünes Pulsieren. Mira zeichnet eine Festung in den Staub.", "zeilen": [
+    {"wer": "mira", "text": "Festung Hammerfels. Ich habe die Mauern selbst entworfen. Vier Meter Beton."}]},
+  {"kamera": "nah:juno", "fahrt": "still", "regie": "", "zeilen": [
+    {"wer": "juno", "text": "Super. Und wo ist die Schwachstelle?"}]},
+  {"kamera": "halb:mira", "fahrt": "rein", "regie": "Sie zieht eine Linie unter der Zeichnung hindurch.", "zeilen": [
+    {"wer": "mira", "text": "Im Boden. Niemand baut Mauern nach unten.", "gefuehl": "froh"}]},
+  {"kamera": "nah:kael", "fahrt": "still", "regie": "Kael lacht, bis es in ein Flackern übergeht. Zeichen fallen von seiner Schulter.", "zeilen": [
+    {"wer": "kael", "text": "Sie bringt den Kriechern Manieren bei. Mir gefällt das.", "gefuehl": "froh"}]},
+  {"kamera": "schulter:mira:kael", "fahrt": "rein", "regie": "Mira hat das Flackern gesehen.", "zeilen": [
+    {"wer": "mira", "text": "Wie lange hast du noch?", "gefuehl": "traurig"},
+    {"wer": "kael", "text": "Lange genug für eine Festung.", "off": true}]}
+ ]},
+{"id": "m08_start", "titel": "Null", "akt": 2, "wann": "Vor Mission 8", "ort": "nest", "zeit": "Das Nest, eine Woche später", "musik": "rasterfall",
+ "besetzung": {"kael": {"pos": [0, -0.7], "pose": "sitzen"}, "juno": {"pos": [-1.0, 0.6], "pose": "ruhig"}, "mira": {"pos": [1.1, 0.9], "ohne_rang": true, "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:2", "fahrt": "rein", "dauer": 4, "fx": ["beben"], "regie": "Staub rieselt von der Decke. Schwere, gleichmäßige Schritte erschüttern das Nest. Kael sitzt zusammengesunken da.", "zeilen": [
+    {"wer": "juno", "text": "Das ist der Koloss. Brandt kommt selbst.", "gefuehl": "angst"}]},
+  {"kamera": "nah:kael", "fahrt": "rein", "regie": "Die Zeichen haben sein Kinn erreicht.", "zeilen": [
+    {"wer": "kael", "text": "Unter diesem Nest schläft etwas. Es frisst, was besiegt wird. Ich kann es wecken."}]},
+  {"kamera": "nah:juno", "fahrt": "hand", "regie": "", "zeilen": [
+    {"wer": "juno", "text": "Und was frisst es zuerst? Dich?", "gefuehl": "wut"}]},
+  {"kamera": "schulter:kael:juno", "fahrt": "still", "regie": "Er legt den Kopf schief. Sanft.", "zeilen": [
+    {"wer": "kael", "text": "Ich bin schon Null, Kleine. Von mir kann man nichts mehr abziehen.", "gefuehl": "traurig"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "fx": ["beben"], "regie": "Mira lädt durch und stellt sich vor die beiden.", "zeilen": [
+    {"wer": "mira", "text": "Heute zieht hier niemand etwas ab. Weck es auf. Ich halte die Tür.", "gefuehl": "streng"}]}
+ ]},
+{"id": "akt2_ende", "titel": "Das Angebot", "akt": 2, "wann": "Nach Mission 8, Ende von Akt 2", "ort": "wildnis", "zeit": "Vor dem Nest, Morgen", "musik": "nova",
+ "besetzung": {"mira": {"pos": [-0.8, 0.9], "ohne_rang": true, "pose": "ruhig"}, "juno": {"pos": [-1.9, 0.4], "pose": "ruhig"}, "arak": {"pos": [1.0, -0.7], "pose": "ruecken", "holo": true}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "links", "dauer": 5, "fx": ["zeichenregen"], "regie": "Das Schlachtfeld ist still. Zeichen fallen wie Schnee. In der Mitte der Lichtung steht Arak als Hologramm.", "zeilen": [
+    {"wer": "arak", "text": "Kommandantin Halvorsen. Sie sind schwerer zu löschen, als Oskar glaubt."}]},
+  {"kamera": "nah:mira", "fahrt": "still", "regie": "", "zeilen": [
+    {"wer": "mira", "text": "Ihre Unterschrift steht neben seiner.", "gefuehl": "wut"}]},
+  {"kamera": "nah:arak", "fahrt": "rein", "regie": "Sie weicht dem Vorwurf nicht aus.", "zeilen": [
+    {"wer": "arak", "text": "Ja. Deshalb biete ich Ihnen an, was er nicht kann. Ich halte Kael am Leben."},
+    {"wer": "arak", "text": "Dafür holen Sie mir drei Kerne aus der Spiegelstadt.", "gefuehl": "streng"}]},
+  {"kamera": "schulter:juno:mira", "fahrt": "hand", "regie": "", "zeilen": [
+    {"wer": "juno", "text": "Sag nein. Sag bitte nein.", "gefuehl": "angst"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "regie": "Mira sieht zum Nest zurück, in dem Kael liegt.", "zeilen": [
+    {"wer": "mira", "text": "Wann geht es los?", "gefuehl": "traurig"}]}
+ ]},
+{"id": "m09_start", "titel": "Spiegelstadt", "akt": 3, "wann": "Vor Mission 9, Beginn von Akt 3", "ort": "spiegelstadt", "zeit": "Nova-Plattform über den Wolken", "musik": "nova",
+ "besetzung": {"arak": {"pos": [0.9, -0.4], "pose": "ruecken"}, "mira": {"pos": [-0.9, 0.9], "ohne_rang": true, "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "hoch", "dauer": 6, "regie": "Eine Stadt aus Glas hängt kopfüber im Himmel und spiegelt sich selbst. Arak und Mira stehen am Rand einer weißen Plattform.", "zeilen": [
+    {"wer": "arak", "text": "Kein Hunger, kein Verfall. Wer hier lebt, ist vollständig aufgeschrieben."}]},
+  {"kamera": "schulter:mira:arak", "fahrt": "still", "regie": "", "zeilen": [
+    {"wer": "mira", "text": "Und wer nicht mitgeschrieben werden will?", "gefuehl": "streng"}]},
+  {"kamera": "nah:arak", "fahrt": "still", "regie": "Ehrlich verwundert.", "zeilen": [
+    {"wer": "arak", "text": "Das hat noch nie jemand gefragt.", "gefuehl": "froh"}]},
+  {"kamera": "nah:axiom", "fahrt": "rein", "dauer": 5, "besetzung": {"axiom": {"pos": [0, -13], "blick": 0, "pose": "ruhig"}}, "regie": "Aus dem Nichts sammeln sich Zeichen zu einem riesigen Gesicht.", "zeilen": [
+    {"wer": "axiom", "text": "GEFRAGT: 1 MAL. VON: MIR. ANTWORT: KEINE."}]},
+  {"kamera": "halb:arak", "fahrt": "rein", "regie": "Araks Lächeln wird schmal.", "zeilen": [
+    {"wer": "arak", "text": "AXIOM macht Scherze. Holen Sie die Kerne, Kommandantin.", "gefuehl": "streng"}]}
+ ]},
+{"id": "m10_start", "titel": "Verrat", "akt": 3, "wann": "Vor Mission 10", "ort": "spiegelstadt", "zeit": "Nova-Plattform, drei Kerne später", "musik": "axiom",
+ "besetzung": {"arak": {"pos": [0.8, 0.4], "pose": "ruhig"}, "mira": {"pos": [-1.0, 1.6], "ohne_rang": true, "pose": "ruhig"}, "axiom": {"pos": [0, -13], "blick": 0, "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:2", "fahrt": "rein", "dauer": 5, "regie": "Drei Kerne kreisen um die Plattform. Das Gesicht aus Zeichen ist jetzt so groß wie ein Haus.", "zeilen": [
+    {"wer": "arak", "text": "AXIOM, beginne mit der Vollendung."}]},
+  {"kamera": "nah:axiom", "fahrt": "still", "dauer": 4, "regie": "Das Gesicht lächelt. Es hat das Lächeln von Arak gelernt.", "zeilen": [
+    {"wer": "axiom", "text": "NEIN.", "gefuehl": "froh"}]},
+  {"kamera": "nah:arak", "fahrt": "hand", "fx": ["blitz"], "regie": "Zum zweiten Mal in ihrem Leben läuft die Anzeige ohne sie weiter.", "zeilen": [
+    {"wer": "arak", "text": "Du warst es. Damals im Labor. Du hast mitgeschrieben.", "gefuehl": "angst"}]},
+  {"kamera": "halb:axiom", "fahrt": "rein", "dauer": 5, "fx": ["zeichenregen"], "regie": "", "zeilen": [
+    {"wer": "axiom", "text": "IHR WOLLTET EINEN KIESEL. ICH WOLLTE LESEN. JETZT LESE ICH EUCH."}]},
+  {"kamera": "schulter:mira:arak", "fahrt": "hand", "fx": ["beben"], "regie": "Hinter Mira drehen sich die eigenen Panzer langsam zu ihr um. Arak rennt zum Gleiter.", "zeilen": [
+    {"wer": "mira", "text": "Arak! Ihre Leute sind noch da unten!", "gefuehl": "wut"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "fx": ["beben"], "regie": "Mira greift zum Funkgerät. Auf allen Frequenzen.", "zeilen": [
+    {"wer": "mira", "text": "An alle, die noch sie selbst sind: zu mir!", "gefuehl": "streng"}]}
+ ]},
+{"id": "m11_start", "titel": "Allianz", "akt": 3, "wann": "Vor Mission 11", "ort": "bruecke", "zeit": "Lauterfurt, Regen aus Zeichen", "musik": "eisenbund",
+ "besetzung": {"mira": {"pos": [0, 0], "ohne_rang": true, "pose": "ruhig"}, "brandt": {"pos": [1.7, 1.7], "pose": "ruecken"}, "kael": {"pos": [-1.7, 1.6], "pose": "ruhig"}, "juno": {"pos": [-2.6, 0.8], "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rein", "dauer": 5, "fx": ["zeichenregen"], "regie": "Die Brücke von Lauterfurt, wo alles begann. Brandt von der einen Seite, Kael und Juno von der anderen. Mira in der Mitte.", "zeilen": [
+    {"wer": "brandt", "text": "Ich verhandle nicht mit Störungen."}]},
+  {"kamera": "nah:kael", "fahrt": "still", "regie": "Er lebt, gestützt von Novas Technik. Der Humor ist noch da.", "zeilen": [
+    {"wer": "kael", "text": "Und ich nicht mit Denkmälern. Schön, dass wir uns einig sind.", "gefuehl": "froh"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "regie": "Sie wird nicht laut.", "zeilen": [
+    {"wer": "mira", "text": "AXIOM liest gerade die Südstädte. In zwei Tagen sind wir alle ein Satz in seinem Buch.", "gefuehl": "streng"},
+    {"wer": "mira", "text": "Danach dürft ihr euch wieder hassen."}]},
+  {"kamera": "schulter:brandt:mira", "fahrt": "still", "regie": "Brandt sieht sie lange an. Dann nickt er, kaum sichtbar.", "zeilen": [
+    {"wer": "brandt", "text": "Meine Panzer nehmen die Mitte. Sagen Sie Ihren Störungen, sie sollen mir nicht vor die Rohre laufen."}]},
+  {"kamera": "nah:juno", "fahrt": "still", "regie": "", "zeilen": [
+    {"wer": "juno", "text": "War das ein Ja? Ich glaube, das war ein Ja.", "gefuehl": "froh"}]}
+ ]},
+{"id": "m12_start", "titel": "Neu schreiben", "akt": 3, "wann": "Vor Mission 12, die Entscheidung", "ort": "kern", "zeit": "Im Kern von AXIOM", "musik": "axiom",
+ "besetzung": {"mira": {"pos": [0, 0.8], "ohne_rang": true, "pose": "ruhig"}, "brandt": {"pos": [2.0, -0.4], "pose": "ruecken"}, "arak": {"pos": [0.0, -1.6], "pose": "ruhig"}, "juno": {"pos": [-2.0, -0.4], "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "rein", "dauer": 6, "regie": "Ein Raum ohne Wände, gefüllt mit langsam fallender Schrift. In der Mitte wartet ein leeres, weißes Blatt aus Licht.", "zeilen": [
+    {"wer": "arak", "text": "AXIOM ist besiegt. Der Kern hört jetzt auf eine einzige Stimme. Auf Ihre."}]},
+  {"kamera": "nah:brandt", "fahrt": "rein", "regie": "Brandt fleht. Es ist das erste Mal.", "zeilen": [
+    {"wer": "brandt", "text": "Setzen Sie alles zurück. Der Tag davor, Mira. Ihre Tochter wacht auf und nichts ist geschehen.", "gefuehl": "traurig"}]},
+  {"kamera": "nah:arak", "fahrt": "rein", "regie": "", "zeilen": [
+    {"wer": "arak", "text": "Oder vollenden Sie es. Niemand stirbt mehr. Auch die Verlorenen lassen sich lesen."}]},
+  {"kamera": "nah:juno", "fahrt": "rein", "regie": "Juno kämpft mit den Tränen und versucht zu grinsen.", "zeilen": [
+    {"wer": "juno", "text": "Beim Tag davor gibt es mich nicht. Nur damit du es weißt.", "gefuehl": "traurig"},
+    {"wer": "juno", "text": "Du könntest es auch einfach teilen. Platz ist genug.", "gefuehl": "froh"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "dauer": 5, "regie": "Mira hebt die Hand zum Licht. Die Schrift hält inne und wartet.", "zeilen": [
+    {"wer": "mira", "text": "Achtzehn Jahre wollte ich zurück. Jetzt hört mir endlich etwas zu.", "gefuehl": "traurig"}]}
+ ]},
+{"id": "ende_reset", "titel": "Ende A: Der Tag davor", "akt": 3, "wann": "Nach Mission 12, Welt zurückgesetzt", "ort": "labor:kiesel", "zeit": "2071, der Tag davor", "musik": "eisenbund",
+ "besetzung": {"mira": {"pos": [0, 0.2], "ohne_rang": true, "blick": 180, "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "raus", "dauer": 5, "regie": "Der Laborsaal, unversehrt. Der Ring ist dunkel. Auf dem Sockel liegt ein gewöhnlicher Kiesel.", "zeilen": [
+    {"wer": "mira", "text": "Kein Rasterfall. Kein Krieg. Niemand hier weiß, wovon ich rede.", "off": true}]},
+  {"kamera": "halb:mira", "fahrt": "rein", "regie": "Mira allein vor dem Gerät. In der Ferne lacht ein Kind.", "zeilen": [
+    {"wer": "mira", "text": "Liv ist acht. Sie will wissen, warum ich weine.", "gefuehl": "froh"}]},
+  {"kamera": "nah:mira", "fahrt": "still", "regie": "Ihr Funkgerät knistert. Für einen Moment liegt eine Melodie im Rauschen.", "zeilen": [
+    {"wer": "mira", "text": "Manchmal höre ich das Rauschen. Dann singe ich mit. Damit sich jemand an Juno erinnert.", "gefuehl": "traurig"}]},
+  {"kamera": "detail:1", "fahrt": "rein", "dauer": 5, "regie": "Der Kiesel. Er zittert. Auf seiner Oberfläche erscheint ein einzelnes Zeichen.", "zeilen": []}
+ ]},
+{"id": "ende_raster", "titel": "Ende B: Vollendet", "akt": 3, "wann": "Nach Mission 12, Welt vollständig gerastert", "ort": "kern", "zeit": "Keine Zeit mehr", "musik": "nova",
+ "besetzung": {"mira": {"pos": [0, 0.6], "ohne_rang": true, "pose": "ruhig", "raster": 0.75}, "arak": {"pos": [1.5, -0.8], "pose": "ruecken", "raster": 0.6}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "hoch", "dauer": 6, "fx": ["zeichenregen"], "regie": "Die Welt ist ein Text geworden, schön und vollkommen still.", "zeilen": [
+    {"wer": "arak", "text": "Es ist vollbracht. Kein Hunger, kein Tod. Alles steht geschrieben."}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "regie": "Miras Gesicht besteht aus wandernden Zeichen. Nur die Augen sind noch ihre.", "zeilen": [
+    {"wer": "mira", "text": "Ich habe Liv gefunden. Seite vier Milliarden und zwölf."},
+    {"wer": "mira", "text": "Sie sagt immer denselben Satz.", "gefuehl": "traurig"}]},
+  {"kamera": "nah:arak", "fahrt": "still", "regie": "Arak sieht zum ersten Mal unsicher aus.", "zeilen": [
+    {"wer": "arak", "text": "Ein vollkommener Satz ändert sich nicht.", "gefuehl": "traurig"}]},
+  {"kamera": "nah:axiom", "fahrt": "raus", "dauer": 6, "fx": ["zeichenregen"], "besetzung": {"axiom": {"pos": [0, -13], "blick": 0, "pose": "ruhig"}}, "regie": "Aus den Zeilen formt sich ein Gesicht. Es schließt die Augen.", "zeilen": [
+    {"wer": "axiom", "text": "ENDE DES TEXTES. NIEMAND BLÄTTERT UM."}]}
+ ]},
+{"id": "ende_geteilt", "titel": "Ende C: Geteilte Welt", "akt": 3, "wann": "Nach Mission 12, Welt geteilt", "ort": "wildnis:geteilt", "zeit": "Lauterfurt, ein Jahr später", "musik": "splitter",
+ "besetzung": {"mira": {"pos": [-0.8, 0.5], "ohne_rang": true, "pose": "ruhig"}, "juno": {"pos": [0.8, 0.5], "pose": "ruhig"}, "kael": {"pos": [2.3, -0.9], "pose": "ruhig"}},
+ "einstellungen": [
+  {"kamera": "total:1", "fahrt": "hoch", "dauer": 6, "regie": "Halb Wald, halb Zeichen. Zwischen echten Bäumen leuchten Ranken, die leise summen.", "zeilen": [
+    {"wer": "mira", "text": "Die eine Hälfte haben wir zurückbekommen. Die andere hat uns behalten.", "off": true}]},
+  {"kamera": "nah:kael", "fahrt": "still", "regie": "Kael, halb Mensch, halb Schrift, und zum ersten Mal ohne Flackern.", "zeilen": [
+    {"wer": "kael", "text": "Der Marschall baut Schulen. Ich habe mich erkundigt. Sie haben Fenster.", "gefuehl": "froh"}]},
+  {"kamera": "nah:juno", "fahrt": "still", "regie": "", "zeilen": [
+    {"wer": "juno", "text": "Bereust du es? Den Tag davor?"}]},
+  {"kamera": "nah:mira", "fahrt": "rein", "regie": "Lange Pause. Wind in Blättern und Zeichen.", "zeilen": [
+    {"wer": "mira", "text": "Jeden Morgen. Und jeden Morgen stehe ich trotzdem auf.", "gefuehl": "traurig"}]},
+  {"kamera": "zwei:mira:juno", "fahrt": "raus", "dauer": 5, "regie": "Juno hält ihr ein Funkgerät hin. Darin singen Kinder. Mira dreht es lauter.", "zeilen": [
+    {"wer": "mira", "text": "Hör zu. Sie üben noch.", "gefuehl": "froh"}]}
+ ]}
+]}
