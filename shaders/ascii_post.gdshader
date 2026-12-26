@@ -19,6 +19,8 @@ uniform float edge_max_distance = 400.0;    // Keine Kanten am Horizont
 uniform vec3 background = vec3(0.01, 0.012, 0.02);
 uniform float enabled = 1.0;
 uniform float opengl_depth = 0.0;          // wird vom Skript gesetzt
+uniform sampler2D fog_tex : filter_linear, repeat_disable, hint_default_white; // Nebel des Krieges
+uniform float map_half = 100.0;            // halbe Kartenbreite
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 0.5, 1.0); // Vollbild-Rechteck, unabhaengig von der Kamera
@@ -31,6 +33,15 @@ float linear_depth(vec2 uv, mat4 inv_proj) {
 	vec3 ndc = vec3(uv * 2.0 - 1.0, z);
 	vec4 view = inv_proj * vec4(ndc, 1.0);
 	return -view.z / view.w;
+}
+
+// Nebel des Krieges: 0 = unerforscht, ca. 0.4 = erforscht, 1 = sichtbar
+float fog_at(vec2 uv, mat4 inv_proj, mat4 inv_view) {
+	float d = texture(depth_tex, uv).r;
+	float z = opengl_depth > 0.5 ? d * 2.0 - 1.0 : d;
+	vec4 view = inv_proj * vec4(uv * 2.0 - 1.0, z, 1.0);
+	vec3 world = (inv_view * vec4(view.xyz / view.w, 1.0)).xyz;
+	return texture(fog_tex, (world.xz + map_half) / (2.0 * map_half)).r;
 }
 
 void fragment() {
@@ -51,6 +62,8 @@ void fragment() {
 		+ texture(screen_tex, c_uv + vec2(-q.x, q.y)).rgb * 0.15
 		+ texture(screen_tex, c_uv + vec2(q.x, -q.y)).rgb * 0.15
 		+ texture(screen_tex, c_uv + vec2(-q.x, -q.y)).rgb * 0.15;
+	float fog = fog_at(c_uv, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX);
+	col *= fog;
 	float lum = dot(col, vec3(0.299, 0.587, 0.114));
 
 	// Kanten aus der Tiefe (Sobel ueber Nachbarzellen)
@@ -74,9 +87,10 @@ void fragment() {
 
 	int idx = int(clamp(lum * brightness, 0.0, 0.999) * float(ramp_count));
 	bool edge = mag > edge_threshold && dc < edge_max_distance;
-	if (dc < edge_max_distance) {
+	if (dc < edge_max_distance && fog > 0.08) {
 		idx = max(idx, 1); // auch im Schatten bleibt ein Punkt sichtbar
 	}
+	edge = edge && fog > 0.08;
 	if (edge) {
 		// Die Kante verlaeuft quer zum Tiefen-Gradienten
 		float a = atan(gy, gx);
@@ -96,10 +110,10 @@ void fragment() {
 	vec3 sat = mix(vec3(lum), col, saturation);
 	vec3 glyph_col = clamp(sat * color_boost * (0.6 + lum), 0.0, 1.0);
 	if (edge) {
-		glyph_col = clamp(hue * 0.9 + 0.1, 0.0, 1.0);
+		glyph_col = clamp(hue * 0.9 + 0.1, 0.0, 1.0) * mix(0.35, 1.0, fog);
 	}
 
 	vec3 ascii = mix(background, glyph_col, mask);
-	vec3 raw = texture(screen_tex, SCREEN_UV).rgb;
+	vec3 raw = texture(screen_tex, SCREEN_UV).rgb * fog;
 	ALBEDO = mix(raw, ascii, enabled);
 }
