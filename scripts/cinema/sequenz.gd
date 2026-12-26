@@ -214,10 +214,10 @@ func _aufbau() -> void:
 	_hinweis = _label(Color(1, 1, 1, 0.38))
 	_hinweis.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hinweis.text = "Leertaste: überspringen"
-	_musik = _ton(-9.0)
-	_stimme = _ton(2.0)
-	_effekt = _ton(-5.0)
-	_tippen = _ton(-10.0)
+	_musik = _ton(-11.0)
+	_stimme = _ton(0.0)
+	_effekt = _ton(-7.0)
+	_tippen = _ton(-12.0)
 	var m := _laden("ton/%s.ogg" % _seq["musik"])
 	if m is AudioStreamOggVorbis:
 		m = m.duplicate()
@@ -614,7 +614,7 @@ func _ueberblenden() -> void:
 			_zerfall_gespielt = true
 			_effekt.stream = _laden("ton/zerfall.ogg")
 			_effekt.play()
-		_musik.volume_db = -9.0 - u * 30.0
+		_musik.volume_db = -11.0 - u * 30.0
 	_bild_mat.set_shader_parameter("zerfall", u)
 	_hinweis.visible = zeit < 5.0
 	var schrift := "%s\n%s" % [String(_seq["titel"]).to_upper(), _seq["zeit"]]
