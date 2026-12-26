@@ -132,6 +132,7 @@ func _ready() -> void:
 	for p in game.players: if p.ai: p.ai.frozen = true
 	await _skirmish()
 	await _abilities()
+	check(_through, "Fähigkeiten nicht vollständig geprüft")
 	await _powers()
 	await _finish()
 	_end()
@@ -141,6 +142,8 @@ func _skirmish() -> void:
 	var me := game.human
 	me.credits = 60000
 	Engine.time_scale = 4.0
+	await press("INF", game.hud)
+	check(tile("e_power") == null, "Leerer Reiter zeigt alte Knöpfe")
 	for b in [["build", "e_power"], ["build", "e_ref"], ["build", "e_bar"], ["build", "e_power"], ["build", "e_fac"], ["build", "e_rad"], ["def", "e_mg"]]:
 		await build(b[0], b[1])
 	await wait(2)
@@ -260,6 +263,8 @@ func _skirmish() -> void:
 				await wait(1)
 				check(b.inside.is_empty() and b.owner_id == -1, "Besatzung verlässt Ruine nicht")
 
+var _through := false
+
 func _abilities() -> void:
 	var c := game.controls
 	var base := game.human.base_pos()
@@ -275,10 +280,14 @@ func _abilities() -> void:
 		var free := game.world.cell_center(game.world.nearest_free(game.world.cell_of(base.x, base.z), "ground"))
 		var u := game.spawn_unit(k, 0, free)
 		await wait(0.5)
+		await look(u.position)
 		c.select([u])
 		var n := game.buildings.size()
 		await key(KEY_C)
-		if c.mode == Controls.Mode.ABILITY: await click(at(u.position + Vector3(9, 0, 4)))
+		if is_instance_valid(u) and c.mode == Controls.Mode.ABILITY:
+			await click(at(u.position + Vector3(9, 0, 4)))
+			check(c.mode == Controls.Mode.NORMAL, "Zielwahl endet nicht: " + k)
+			if c.mode != Controls.Mode.NORMAL: await key(KEY_ESCAPE)
 		await wait(4)
 		match d.ability:
 			"aufbau":
@@ -303,6 +312,7 @@ func _abilities() -> void:
 		game.spawn_unit(k, 1, p + Vector3(8, 0, 0)).command({"t": "amove", "p": p})
 	game.controls.select(game.human.units.duplicate())
 	await wait(25)
+	_through = true
 
 func _powers() -> void:
 	var me := game.human

@@ -32,6 +32,20 @@ func _ready() -> void:
 	await main.ready
 	Engine.time_scale = 4.0
 
+	# Film vor der Mission: Leertaste ueberspringt, danach laeuft das Spiel
+	main.start_mission("m01", 1)
+	for i in 400:
+		await get_tree().process_frame
+		if main.game: break
+		if i % 20 == 10:
+			for down in [true, false]:
+				var e := InputEventKey.new()
+				e.keycode = KEY_SPACE
+				e.physical_keycode = KEY_SPACE
+				e.pressed = down
+				Input.parse_input_event(e)
+	check(main.game != null, "Nach dem Film startet die Mission nicht")
+
 	await begin("m01")
 	check(game.human.options("build").has("e_ref") and not game.human.options("build").has("e_rad"), "M01: falsche Technikstufe")
 	for b in game.human.buildings.duplicate(): b.hurt(99999.0, null, -1)

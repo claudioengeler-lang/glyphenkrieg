@@ -8,7 +8,6 @@ var args := {}
 var game: Game
 var _next := 60.0
 var _frames := 0
-var _dir := 0
 
 func _ready() -> void:
 	var a := int(args.get("a", "0"))
@@ -16,6 +15,9 @@ func _ready() -> void:
 	var level := int(args.get("level", "1"))
 	var c := {"map": args.get("map", "lauterfurt"), "credits": int(args.get("credits", "6000")), "supers": true, "seed": int(args.get("seed", "1")),
 		"players": [{"faction": a, "level": level, "team": 0, "start": 0}, {"faction": b, "level": level, "team": 1, "start": 1}]}
+	if args.has("level2"): c.players[1].level = int(args.level2)
+	for k in ["c", "d"]:          # weitere Parteien, jeder gegen jeden
+		if args.has(k): c.players.append({"faction": int(args[k]), "level": level, "team": c.players.size(), "start": c.players.size()})
 	if args.has("mission"): c = Mission.config(args.mission, level)
 	if args.has("shot"): c.players[0].human = true
 	if args.has("reveal"): c.reveal = true
@@ -47,9 +49,7 @@ func _process(_d: float) -> void:
 
 func _done() -> bool:
 	if game.over or game.mission: return game.over
-	for p in game.players:
-		if p.defeated: return true
-	return false
+	return game.players.filter(func(p): return not p.defeated).size() <= 1
 
 func _winner() -> String:
 	if game.mission: return "offen" if not game.over else ("verloren" if game.human.defeated or not game.mission.goals.all(func(g): return g.done or g.get("optional", false)) else "gewonnen")
@@ -59,7 +59,7 @@ func _winner() -> String:
 	return "keiner"
 
 func _report() -> void:
-	var s := "%2d min" % int(game.time / 60.0)
+	var s := "%2d min %4.1f ms" % [int(game.time / 60.0), Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0]
 	for p in game.players:
 		var kinds := {}
 		for u in p.units: kinds[u.key] = kinds.get(u.key, 0) + 1

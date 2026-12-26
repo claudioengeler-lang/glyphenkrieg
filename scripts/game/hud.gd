@@ -203,7 +203,7 @@ func _dialog(title: String) -> PanelContainer:
 func set_tab(t: String) -> void:
 	tab = t
 	for k in _tabs: _tabs[k].button_pressed = k == t
-	_keys = []
+	_keys = [null]          # erzwingt den Neuaufbau, auch wenn der Reiter leer ist
 	_refresh_grid()
 
 func _refresh_grid() -> void:
