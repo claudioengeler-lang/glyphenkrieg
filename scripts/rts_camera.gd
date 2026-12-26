@@ -10,6 +10,12 @@ extends Node3D
 @export var edge_margin := 12
 @export var bounds := 95.0
 
+## Liefert die Gelaendehoehe, damit die Kamera ueber Huegel mitgeht.
+var ground_fn := Callable()
+
+## Breite der Seitenleiste in Pixeln: die Bildmitte rueckt um die Haelfte nach rechts.
+var side_panel := 0.0
+
 var zoom := 55.0
 var _target_zoom := 55.0
 var _pitch := deg_to_rad(-52.0)
@@ -17,6 +23,7 @@ var _dragging_rotate := false
 var camera: Camera3D
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	camera = Camera3D.new()
 	camera.fov = 50.0
 	camera.far = 600.0
@@ -36,6 +43,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pitch = clampf(_pitch - event.relative.y * 0.004, deg_to_rad(-80), deg_to_rad(-25))
 
 func _process(delta: float) -> void:
+	# Kamera laeuft unabhaengig vom Spieltempo
+	delta = minf(delta / maxf(Engine.time_scale, 0.01), 0.1)
 	var dir := Vector2(
 		Input.get_axis("cam_left", "cam_right"),
 		Input.get_axis("cam_forward", "cam_back"))
@@ -57,6 +66,8 @@ func _process(delta: float) -> void:
 	var rot := Input.get_axis("cam_rot_left", "cam_rot_right")
 	if rot != 0.0:
 		rotate_y(-rot * rotate_speed * delta)
+	if ground_fn.is_valid():
+		position.y = lerpf(position.y, maxf(ground_fn.call(position.x, position.z), 0.0), clampf(delta * 3.0, 0.0, 1.0))
 	zoom = lerpf(zoom, _target_zoom, clampf(delta * 8.0, 0.0, 1.0))
 	_update_camera()
 
@@ -65,3 +76,5 @@ func _update_camera() -> void:
 		return
 	camera.position = Vector3(0, -sin(_pitch), cos(_pitch)) * zoom
 	camera.rotation = Vector3(_pitch, 0, 0)
+	if side_panel > 0.0 and is_inside_tree():
+		camera.h_offset = side_panel * tan(deg_to_rad(camera.fov * 0.5)) * zoom / get_viewport().get_visible_rect().size.y
